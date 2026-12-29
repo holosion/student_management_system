@@ -25,15 +25,15 @@ def initialize_database():
         connection.close()
 
 
-def add_student(student_id, name, age, gender, email):
+def add_student(registration_number, full_name, age, gender, email):
     connection= get_connection()
     cursor = connection.cursor()
     cursor.execute("""
-        INSERT INTO students (student_id, name, age, gender, email)
+        INSERT INTO students (registration_number, full_name, age, gender, email)
         VALUES (?, ?, ?, ?, ?)
         
         """,
-        (student_id, name, age, gender, email))
+        (registration_number, full_name, age, gender, email))
 
     connection.commit()
     connection.close()

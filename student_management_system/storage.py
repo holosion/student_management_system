@@ -23,7 +23,22 @@ def initialize_database():
         schema = file.read()
         connection.executescript(schema)
         connection.close()
+
+
+def add_student(student_id, name, age, gender, email):
+    connection= get_connection()
+    cursor = connection.cursor()
+    cursor.execute("""
+        INSERT INTO students (student_id, name, age, gender, email)
+        VALUES (?, ?, ?, ?, ?)
         
+        """,
+        (student_id, name, age, gender, email))
+
+    connection.commit()
+    connection.close()
+    return cursor.lastrowid
+
 
 
 

@@ -1,3 +1,8 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 from storage import initialize_database, get_connection
 initialize_database()
 connection = get_connection()

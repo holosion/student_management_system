@@ -40,6 +40,23 @@ def add_student(registration_number, full_name, age, gender, email):
     return cursor.lastrowid
 
 
+def get_all_students():
+    connection = get_connection
+    cursor = connection.cursor()
+    cursor.execute(
+        """
+            SELECT * FROM students ORDER BY id
+            """
+    )
+    students = cursor.fetchall()
+    connection.close()
+    return students
+
+
+
+
+
+
 
 
 

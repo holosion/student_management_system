@@ -75,7 +75,20 @@ def update_student(id,registration_number, full_name, age, gender, email):
     connection.commit()
     connection.close()
 
-    
+
+def delete_student(student_id):
+    connection = get_connection()
+    cursor = connection.cursor()
+    cursor.execute(
+        """DELETE FROM students WHERE id = ?""",
+        (student_id,),
+    )
+    deleted = cursor.rowcount > 0
+    connection.commit()
+    connection.close()
+    return deleted
+
+
 
 
 

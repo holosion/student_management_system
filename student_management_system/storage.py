@@ -52,6 +52,19 @@ def get_all_students():
     connection.close()
     return students
 
+def get_student_by_id(student_id):
+    connection =get_connection()
+    cursor = connection.cursor()
+
+    cursor.execute(
+        """SELECT * FROM students WHERE id = ?""",
+        (student_id,),
+    )
+
+    student =cursor.fetchone()
+    connection.close()
+    return student
+
 
 
 

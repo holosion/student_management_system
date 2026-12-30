@@ -41,7 +41,7 @@ def add_student(registration_number, full_name, age, gender, email):
 
 
 def get_all_students():
-    connection = get_connection
+    connection = get_connection()
     cursor = connection.cursor()
     cursor.execute(
         """
@@ -51,6 +51,8 @@ def get_all_students():
     students = cursor.fetchall()
     connection.close()
     return students
+
+
 
 
 

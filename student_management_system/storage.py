@@ -65,6 +65,20 @@ def get_student_by_id(student_id):
     connection.close()
     return student
 
+#fucntion for updating students records
+def update_student(id,registration_number, full_name, age, gender, email):
+    connection = get_connection()
+    cursor = connection.cursor()
+    cursor.execute("""UPDATE students SET full_name=?, age=?, gender=? , email=?
+    WHERE id= ?""",
+    (full_name, age, gender, email, id))
+    connection.commit()
+    connection.close()
+
+    
+
+
+
 
 
 
